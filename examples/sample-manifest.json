@@ -1,0 +1,150 @@
+{
+  "slug": "padma-setu-60s",
+  "title": "পদ্মা সেতু: এক জাতীয় স্বপ্নের গল্প",
+  "description": "A 60-second Bengali documentary short on the Padma Bridge.",
+  "language": "bn-BD",
+  "voice": {
+    "provider": "edge-tts",
+    "voice_id": "bn-BD-NabanitaNeural",
+    "rate": "-5%",
+    "pitch": "+0Hz"
+  },
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect": "16:9",
+    "container": "mp4",
+    "bitrate": "6M"
+  },
+  "music": {
+    "url": "https://cdn.pixabay.com/download/audio/2023/cinematic-ambient.mp3",
+    "volume_db": -24,
+    "fade_in": 1.5,
+    "fade_out": 2.5
+  },
+  "subtitles": {
+    "burn_in": true,
+    "font": "Noto Sans Bengali",
+    "size": 44,
+    "position": "bottom"
+  },
+  "scenes": [
+    {
+      "id": "s1-intro",
+      "duration_s": 6,
+      "narration": "পদ্মা নদীর বুকে যেন এক বিস্ময়কর স্বপ্ন। ছয় দশমিক দুই কিলোমিটার দীর্ঘ এই সেতু বাংলাদেশের ইতিহাসে এক নতুন অধ্যায়।",
+      "visual": {
+        "kind": "still-kenburns",
+        "image": {
+          "provider": "wikimedia",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/placeholder/padma.jpg",
+          "credit": "Wikimedia Commons",
+          "license": "CC BY-SA 4.0"
+        },
+        "kenburns": {
+          "start_zoom": 1.0,
+          "end_zoom": 1.2,
+          "start_x_pct": 40,
+          "start_y_pct": 50,
+          "end_x_pct": 60,
+          "end_y_pct": 50
+        }
+      },
+      "transition_in": "fade"
+    },
+    {
+      "id": "s2-construction",
+      "duration_s": 7,
+      "narration": "দুই হাজার চৌদ্দ সাল থেকে শুরু হওয়া এই মহা-প্রকল্প সম্পূর্ণভাবে বাংলাদেশ সরকারের নিজস্ব অর্থায়নে নির্মিত হয়েছে।",
+      "visual": {
+        "kind": "still-parallax",
+        "image": {
+          "provider": "pexels",
+          "url": "https://images.pexels.com/photos/placeholder/bridge-construction.jpg",
+          "credit": "Pexels",
+          "license": "Pexels License"
+        },
+        "parallax": {
+          "segment_subject": true,
+          "bg_drift_px": 70,
+          "fg_drift_px": 25
+        },
+        "caption_disclaimer": "সংগৃহীত চিত্র"
+      },
+      "transition_in": "dissolve"
+    },
+    {
+      "id": "s3-engineering",
+      "duration_s": 6,
+      "narration": "চল্লিশটি পিয়ার এবং একচল্লিশটি স্প্যান নিয়ে গঠিত এই সেতু একটি প্রকৌশল বিস্ময়।",
+      "visual": {
+        "kind": "still-kenburns",
+        "image": {
+          "provider": "pollinations",
+          "url": "https://image.pollinations.ai/prompt/cinematic%20engineering%20blueprint%20of%20a%20massive%20steel%20bridge%2C%20technical%20drawing%20overlay%2C%20warm%20golden%20hour%20light?width=1920&height=1080&nologo=true",
+          "prompt": "cinematic engineering blueprint of a massive steel bridge, technical drawing overlay, warm golden hour light",
+          "credit": "AI-generated (Pollinations.ai)",
+          "license": "Unstated — treat as derivative"
+        },
+        "kenburns": {
+          "start_zoom": 1.1,
+          "end_zoom": 1.0,
+          "start_x_pct": 50,
+          "start_y_pct": 40,
+          "end_x_pct": 50,
+          "end_y_pct": 60
+        },
+        "caption_disclaimer": "এআই দ্বারা পুনর্নির্মিত চিত্র"
+      },
+      "transition_in": "fade"
+    },
+    {
+      "id": "s4-impact",
+      "duration_s": 7,
+      "narration": "দক্ষিণাঞ্চলের একুশটি জেলার সাথে রাজধানীর সরাসরি সংযোগ তৈরি করে এই সেতু। অর্থনীতিতে এর অবদান প্রতিবছর এক দশমিক দুই শতাংশ জিডিপি বৃদ্ধি।",
+      "visual": {
+        "kind": "still-parallax",
+        "image": {
+          "provider": "unsplash",
+          "url": "https://images.unsplash.com/photo-placeholder-bangladesh-road",
+          "credit": "Photographer Name / Unsplash",
+          "license": "Unsplash License"
+        },
+        "parallax": {
+          "segment_subject": true,
+          "bg_drift_px": 50,
+          "fg_drift_px": 15
+        }
+      },
+      "transition_in": "dissolve"
+    },
+    {
+      "id": "s5-closing",
+      "duration_s": 6,
+      "narration": "পদ্মা সেতু শুধু একটি অবকাঠামো নয়, এটি একটি জাতির আত্মনির্ভরতার প্রতীক।",
+      "visual": {
+        "kind": "still-kenburns",
+        "image": {
+          "provider": "pexels",
+          "url": "https://images.pexels.com/photos/placeholder/bangladesh-sunset.jpg",
+          "credit": "Pexels",
+          "license": "Pexels License"
+        },
+        "kenburns": {
+          "start_zoom": 1.0,
+          "end_zoom": 1.15,
+          "start_x_pct": 50,
+          "start_y_pct": 60,
+          "end_x_pct": 50,
+          "end_y_pct": 40
+        }
+      },
+      "transition_in": "fade"
+    }
+  ],
+  "sources": [
+    { "url": "https://en.wikipedia.org/wiki/Padma_Bridge", "title": "Padma Bridge — Wikipedia", "accessed": "2026-12-01" },
+    { "url": "https://commons.wikimedia.org/wiki/Category:Padma_Bridge", "title": "Padma Bridge images", "accessed": "2026-12-01" }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/free-video-maker/schemas/manifest.schema.json",
+  "title": "Documentary Render Manifest",
+  "type": "object",
+  "required": ["slug", "title", "language", "scenes", "output"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{3,64}$",
+      "description": "URL-safe project id, also used as release tag prefix."
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "language": { "type": "string", "enum": ["bn", "bn-BD", "bn-IN", "en"] },
+    "voice": {
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string", "enum": ["edge-tts", "gcp", "azure", "piper"] },
+        "voice_id": { "type": "string" },
+        "rate": { "type": "string", "default": "+0%" },
+        "pitch": { "type": "string", "default": "+0Hz" }
+      },
+      "default": { "provider": "edge-tts", "voice_id": "bn-BD-NabanitaNeural" }
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "width": { "type": "integer", "default": 1920 },
+        "height": { "type": "integer", "default": 1080 },
+        "fps": { "type": "integer", "default": 30 },
+        "aspect": { "type": "string", "default": "16:9" },
+        "container": { "type": "string", "enum": ["mp4"], "default": "mp4" },
+        "bitrate": { "type": "string", "default": "6M" }
+      }
+    },
+    "music": {
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "volume_db": { "type": "number", "default": -22 },
+        "fade_in": { "type": "number", "default": 1.5 },
+        "fade_out": { "type": "number", "default": 2.0 }
+      }
+    },
+    "subtitles": {
+      "type": "object",
+      "properties": {
+        "burn_in": { "type": "boolean", "default": true },
+        "font": { "type": "string", "default": "Noto Sans Bengali" },
+        "size": { "type": "integer", "default": 44 },
+        "position": { "type": "string", "enum": ["bottom", "top"], "default": "bottom" }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/scene" }
+    },
+    "sources": {
+      "type": "array",
+      "description": "Research citations used to produce this script.",
+      "items": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "title": { "type": "string" },
+          "accessed": { "type": "string", "format": "date" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "scene": {
+      "type": "object",
+      "required": ["id", "duration_s", "narration", "visual"],
+      "properties": {
+        "id": { "type": "string" },
+        "duration_s": { "type": "number", "minimum": 1, "maximum": 60 },
+        "narration": {
+          "type": "string",
+          "description": "Bengali text to synthesize. SSML-safe."
+        },
+        "visual": { "$ref": "#/$defs/visual" },
+        "transition_in": {
+          "type": "string",
+          "enum": ["cut", "fade", "dissolve", "wipeleft", "wiperight"],
+          "default": "fade"
+        }
+      }
+    },
+    "visual": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["still-kenburns", "still-parallax", "stock-video", "ai-video", "color"]
+        },
+        "image": { "$ref": "#/$defs/imageSource" },
+        "stock_video_url": { "type": "string", "format": "uri" },
+        "ai_video_url": { "type": "string", "format": "uri" },
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "kenburns": {
+          "type": "object",
+          "properties": {
+            "start_zoom": { "type": "number", "default": 1.0 },
+            "end_zoom": { "type": "number", "default": 1.15 },
+            "start_x_pct": { "type": "number", "default": 50 },
+            "start_y_pct": { "type": "number", "default": 50 },
+            "end_x_pct": { "type": "number", "default": 50 },
+            "end_y_pct": { "type": "number", "default": 50 }
+          }
+        },
+        "parallax": {
+          "type": "object",
+          "properties": {
+            "segment_subject": { "type": "boolean", "default": true },
+            "bg_drift_px": { "type": "number", "default": 60 },
+            "fg_drift_px": { "type": "number", "default": 20 }
+          }
+        },
+        "caption_disclaimer": {
+          "type": "string",
+          "description": "e.g. 'AI-generated reconstruction' — burned on-screen per master prompt."
+        }
+      }
+    },
+    "imageSource": {
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "provider": {
+          "type": "string",
+          "enum": ["pexels", "pixabay", "unsplash", "wikimedia", "nasa", "loc", "europeana", "archive-org", "pollinations", "hf-zerogpu", "stability", "prodia", "fal", "user-upload"]
+        },
+        "credit": { "type": "string" },
+        "license": { "type": "string" },
+        "prompt": {
+          "type": "string",
+          "description": "Prompt used if provider is a generator."
+        }
+      }
+    }
+  }
+}
