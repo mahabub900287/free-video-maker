@@ -55,13 +55,15 @@ def synthesize(
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    order = [provider] + [p for p in ("edge-tts", "gcp", "azure", "piper") if p != provider]
+    order = [provider] + [p for p in ("edge-tts", "gtts", "gcp", "azure", "piper") if p != provider]
     last_err: Exception | None = None
 
     for p in order:
         try:
             if p == "edge-tts":
                 asyncio.run(_edge_tts(text, voice_id, rate, pitch, out_path))
+            elif p == "gtts":
+                _gtts(text, out_path)
             elif p == "gcp":
                 _gcp_tts(text, voice_id, out_path)
             elif p == "azure":
@@ -73,9 +75,16 @@ def synthesize(
             return TtsResult(out_path, _probe_duration(out_path), p, voice_id)
         except Exception as e:  # noqa: BLE001
             last_err = e
+            print(f"    tts provider {p}: {type(e).__name__}: {e}", flush=True)
             continue
 
     raise RuntimeError(f"all TTS providers failed; last error: {last_err}")
+
+
+def _gtts(text: str, out_path: Path) -> None:
+    from gtts import gTTS
+    t = gTTS(text=text, lang="bn", slow=False)
+    t.save(str(out_path))
 
 
 def _gcp_tts(text: str, voice_id: str, out_path: Path) -> None:
