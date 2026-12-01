@@ -2,10 +2,10 @@
   "name": "free-video-maker-mcp-router",
   "version": "0.1.0",
   "private": true,
-  "description": "Unified MCP router for the free documentary factory — single Claude.ai Free custom-connector slot fans out to many free-tier providers.",
+  "description": "Unified MCP router for the free documentary factory \u2014 single Claude.ai Free custom-connector slot fans out to many free-tier providers.",
   "main": "src/index.ts",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "node init && wrangler dev",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit"
   },

@@ -40,9 +40,9 @@ def normalize_image(src: Path, out_w: int, out_h: int) -> Path:
         off = (h - new_h) // 2
         img = img.crop((0, off, w, off + new_h))
 
-    upscaled_w = max(out_w * 2, img.size[0])
-    upscaled_h = max(out_h * 2, img.size[1])
-    img = img.resize((upscaled_w, upscaled_h), Image.LANCZOS)
+    target_w = max(out_w, img.size[0])
+    target_h = max(out_h, img.size[1])
+    img = img.resize((target_w, target_h), Image.LANCZOS)
 
     out = src.with_suffix(".norm.jpg")
     img.save(out, "JPEG", quality=94)
