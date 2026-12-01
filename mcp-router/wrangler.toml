@@ -2,21 +2,22 @@ name = "free-video-maker-mcp"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
+account_id = "e462978c7da58a128db789d3f7e44ace"
 
 [observability]
 enabled = true
 
 [[kv_namespaces]]
 binding = "CACHE"
-id = "REPLACE_WITH_KV_ID_AFTER_RUNNING_wrangler_kv_namespace_create_CACHE"
+id = "bbc68c98fb464506b1f754c6d5620a97"
 
 # ---------- vars ----------
 # Non-secret knobs live here. Secrets go through `wrangler secret put <NAME>`.
 [vars]
-GITHUB_OWNER = ""
+GITHUB_OWNER = "mahabub900287"
 GITHUB_REPO = "free-video-maker"
 GITHUB_WORKFLOW_FILE = "render.yml"
-GITHUB_DEFAULT_REF = "main"
+GITHUB_DEFAULT_REF = "master"
 
 # ---------- secrets to set after deploy ----------
 #   wrangler secret put GITHUB_TOKEN       # fine-grained PAT: Actions=write, Contents=write
