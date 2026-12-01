@@ -15,9 +15,23 @@ class TtsResult:
 
 
 async def _edge_tts(text: str, voice: str, rate: str, pitch: str, out_path: Path) -> None:
+    import asyncio as _asyncio
+    import random
     import edge_tts
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
-    await communicate.save(str(out_path))
+    last_err: Exception | None = None
+    for attempt in range(5):
+        try:
+            communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
+            await communicate.save(str(out_path))
+            return
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            msg = str(e)
+            if "NoAudioReceived" in msg or "ConnectionClosed" in msg or "1006" in msg or "429" in msg:
+                await _asyncio.sleep(1.5 * (attempt + 1) + random.random())
+                continue
+            raise
+    raise RuntimeError(f"edge-tts failed after 5 retries: {last_err}")
 
 
 def _probe_duration(path: Path) -> float:
@@ -98,14 +112,23 @@ def _azure_tts(text: str, voice_id: str, out_path: Path) -> None:
 
 def _piper_tts(text: str, out_path: Path) -> None:
     from shutil import which
-    piper = which("piper")
+    piper = which("piper") or "/opt/piper/piper"
     model = os.environ.get("PIPER_MODEL", "/opt/piper/bn_BD-google-medium.onnx")
-    if not piper or not Path(model).exists():
-        raise RuntimeError("piper binary or model not installed (expected at $PIPER_MODEL)")
-    p = subprocess.run(
-        [piper, "--model", model, "--output_file", str(out_path)],
+    if not Path(piper).exists() or not Path(model).exists():
+        raise RuntimeError(f"piper binary ({piper}) or model ({model}) not installed")
+
+    wav_path = out_path.with_suffix(".wav")
+    subprocess.run(
+        [piper, "--model", model, "--output_file", str(wav_path)],
         input=text.encode("utf-8"),
         check=True,
     )
-    if p.returncode != 0:
-        raise RuntimeError("piper synth failed")
+    if out_path.suffix.lower() == ".mp3":
+        subprocess.run(
+            ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+             "-i", str(wav_path), "-codec:a", "libmp3lame", "-qscale:a", "2", str(out_path)],
+            check=True,
+        )
+        wav_path.unlink(missing_ok=True)
+    else:
+        wav_path.rename(out_path)

@@ -43,6 +43,21 @@ jobs:
       - name: Install Python deps
         run: pip install --disable-pip-version-check -r render/requirements.txt
 
+      - name: Install Piper TTS (offline Bengali fallback)
+        run: |
+          set -euo pipefail
+          mkdir -p /opt/piper
+          cd /tmp
+          wget -q https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
+          tar -xzf piper_linux_x86_64.tar.gz -C /opt/
+          sudo ln -sf /opt/piper/piper /usr/local/bin/piper
+          piper --help >/dev/null 2>&1 || true
+          cd /opt/piper
+          wget -q -O bn_BD-google-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/bn/bn_BD/google/medium/bn_BD-google-medium.onnx
+          wget -q -O bn_BD-google-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/bn/bn_BD/google/medium/bn_BD-google-medium.onnx.json
+          echo "piper: $(piper --version 2>&1 | head -1 || true)"
+          ls -la /opt/piper/
+
       - name: Resolve manifest
         id: manifest
         env:
@@ -65,6 +80,7 @@ jobs:
           GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          PIPER_MODEL: /opt/piper/bn_BD-google-medium.onnx
         run: |
           python -m render.compose \
             --manifest work/manifest.json \
