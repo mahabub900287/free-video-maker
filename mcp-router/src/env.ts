@@ -6,6 +6,7 @@ export interface Env {
   GITHUB_WORKFLOW_FILE: string;
   GITHUB_DEFAULT_REF: string;
 
+  MCP_SHARED_SECRET?: string;
   GITHUB_TOKEN?: string;
   PEXELS_API_KEY?: string;
   PIXABAY_API_KEY?: string;

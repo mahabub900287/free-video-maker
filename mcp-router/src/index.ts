@@ -24,6 +24,13 @@ export default {
       if (request.method !== "POST") {
         return new Response("method not allowed", { status: 405 });
       }
+      if (env.MCP_SHARED_SECRET) {
+        const got = request.headers.get("authorization") ?? "";
+        const expected = `Bearer ${env.MCP_SHARED_SECRET}`;
+        if (!timingSafeEqual(got, expected)) {
+          return json({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "unauthorized" } }, 401);
+        }
+      }
       let body: unknown;
       try { body = await request.json(); } catch { return new Response("invalid json", { status: 400 }); }
       const resp = await handleMcp(env, body);
@@ -53,4 +60,11 @@ function cors(): Record<string, string> {
     "Access-Control-Allow-Headers": "Content-Type, Authorization, Mcp-Session-Id",
     "Access-Control-Max-Age": "86400",
   };
+}
+
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
 }
