@@ -32,6 +32,7 @@ def kenburns_clip(
     y_expr = f"'ih*({start_y_pct}/100-0.5)+ih*({end_y_pct}-{start_y_pct})/100*on/{total_frames}-(ih/zoom)/2+ih/2'"
 
     filter_graph = (
+        f"scale=iw*4:ih*4:flags=lanczos,"
         f"zoompan=z={zoom_expr}:x={x_expr}:y={y_expr}"
         f":d={total_frames}:s={width}x{height}:fps={fps},"
         f"format=yuv420p"
@@ -40,7 +41,7 @@ def kenburns_clip(
         "-loop", "1", "-framerate", str(fps), "-i", str(image),
         "-t", str(duration_s),
         "-vf", filter_graph,
-        "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p",
         str(out),
     ])
@@ -80,7 +81,7 @@ def parallax_clip(
         "-loop", "1", "-framerate", str(fps), "-i", str(fg_png),
         "-t", str(duration_s),
         "-filter_complex", bg_chain + fg_chain + overlay,
-        "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p",
         str(out),
     ])
@@ -161,7 +162,7 @@ def concat_with_transitions(clips: list[Path], out: Path, fps: int, transitions:
 
     fc = ";".join(filter_parts)
     run_ffmpeg([*inputs, "-filter_complex", fc, "-map", prev_label,
-                "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
                 "-r", str(fps), str(out)])
 
 
@@ -187,14 +188,26 @@ def mix_narration_with_music(narration: Path, music: Path | None, out: Path, tot
     ])
 
 
-def burn_subtitles(video: Path, srt: Path, out: Path, font: str = "Noto Sans Bengali", size: int = 44,
+def burn_subtitles(video: Path, srt: Path, out: Path, font: str = "Noto Sans Bengali", size: int = 42,
                    position: str = "bottom") -> None:
     alignment = 2 if position == "bottom" else 8
-    style = f"FontName={font},FontSize={size},PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BorderStyle=3,Outline=2,Shadow=0,Alignment={alignment},MarginV=70"
+    style = (
+        f"FontName={font},FontSize={size},"
+        f"PrimaryColour=&H00FFFFFF&,"
+        f"OutlineColour=&H00000000&,"
+        f"BackColour=&HB0000000&,"
+        f"BorderStyle=4,"
+        f"Outline=3,"
+        f"Shadow=0,"
+        f"Bold=0,"
+        f"Alignment={alignment},"
+        f"MarginL=120,MarginR=120,MarginV=90,"
+        f"WrapStyle=2"
+    )
     run_ffmpeg([
         "-i", str(video),
         "-vf", f"subtitles='{srt}':force_style='{style}'",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
         "-c:a", "copy",
         str(out),
     ])
