@@ -16,5 +16,5 @@ projects/
 *.srt.bak
 
 .DS_Store
-.vscode/
 .idea/
+config.bat
